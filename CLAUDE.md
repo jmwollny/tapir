@@ -80,7 +80,8 @@ Load the `frontend-design` skill before any visual or UI change, and keep to the
 1. ✅ SvelteKit scaffold, redirect Worker, giscus, and the GitHub repo.
 2. ✅ WordPress content imported (15 posts, About page, images, redirects); drafts kept in gitignored `drafts/`.
 3. ✅ Design: classic layout with banner and sidebar, pixel-art tapir, topic word cloud, post navigation.
-4. ✅ Live on Cloudflare at https://tapir.jmwollny.workers.dev. **Auto-deploys on every push to `main`** (Cloudflare Workers Builds: build `npm run build`, deploy `npx wrangler deploy`, `NODE_VERSION=24`). Check a build under Workers & Pages → tapir → Deployments; `npm run deploy` still works for a manual deploy.
-5. **TODO: switch the domain.** Add `tapir.me.uk` to Cloudflare, change nameservers at 123-reg, attach the domain to the Worker, check `/?p=464` etc. redirect on the live domain. Install the giscus GitHub app if not done. Only then cancel Bluehost (keep the `.wpress` and Bluehost `.tar.gz` backups).
+4. ✅ Live at **https://tapir.me.uk** (Cloudflare Worker custom domains; `www` and `http://` redirect to `https://tapir.me.uk` in `worker/index.ts`; workers.dev is off). **Auto-deploys on every push to `main`** (Cloudflare Workers Builds: build `npm run build`, deploy `npx wrangler deploy`, `NODE_VERSION=24`). `npm run deploy` still works for a manual deploy.
+5. ✅ DNS moved to Cloudflare (nameservers `ignat`/`ximena`.ns.cloudflare.com; tapir.me.uk is registered at 123-reg). All Bluehost DNS records were removed; the zone only holds the Worker-managed records, including `bodmacity.tapir.me.uk`, which the bodmacity Worker redirects to bodmacity.me.uk.
+6. **TODO:** install the giscus GitHub app on `jmwollny/tapir` (comments don't show until then). Then cancel Bluehost, keeping the `.wpress` and Bluehost `.tar.gz` backups.
 
-In progress: `bodmacity.me.uk` (an older personal blog, also on Bluehost) is getting the same migration as a **separate project with its own design identity**. Don't reuse the tapir look for it.
+`bodmacity.me.uk` (the owner's family blog, also formerly on Bluehost) got the same migration in `~/code/bodmacity` as a **separate project with its own design identity**. Don't reuse the tapir look for it.

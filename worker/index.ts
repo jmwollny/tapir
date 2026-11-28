@@ -1,9 +1,9 @@
 /**
  * Cloudflare Worker in front of the static site.
  *
- * Static files in ./build are served directly by Cloudflare. This Worker only runs
- * for "/" (see run_worker_first in wrangler.jsonc), because every old WordPress
- * URL was a query string on the root: /?p=464, /?page_id=12, /?cat=38, /?tag=react,
+ * Static files in ./build are served by Cloudflare through this Worker. It redirects
+ * www.tapir.me.uk to tapir.me.uk, and old WordPress URLs, which were all query
+ * strings on the root: /?p=464, /?page_id=12, /?cat=38, /?tag=react,
  * /?feed=rss2. Those are 301-redirected to the new URLs so links and search
  * rankings carry over.
  */
@@ -43,6 +43,17 @@ function oldWordPressTarget(url: URL): string | null {
 export default {
 	async fetch(request: Request, env: Env): Promise<Response> {
 		const url = new URL(request.url);
+		// Always HTTPS (also set in the Cloudflare dashboard; this works regardless).
+		if (url.protocol === 'http:' && url.hostname !== 'localhost' && url.hostname !== '127.0.0.1') {
+			url.protocol = 'https:';
+			return Response.redirect(url.toString(), 301);
+		}
+		// One canonical address: www.tapir.me.uk -> tapir.me.uk (same path and query).
+		if (url.hostname === 'www.tapir.me.uk') {
+			url.hostname = 'tapir.me.uk';
+			url.protocol = 'https:';
+			return Response.redirect(url.toString(), 301);
+		}
 		if (url.pathname === '/') {
 			const target = oldWordPressTarget(url);
 			if (target) return Response.redirect(new URL(target, url.origin).toString(), 301);
