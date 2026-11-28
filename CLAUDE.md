@@ -21,8 +21,8 @@ Run `nvm use` (or `source ~/.nvm/nvm.sh && nvm use`) in every shell before npm c
 - **Content** lives in `src/content/posts/*.md` and `src/content/pages/*.md`, loaded with `import.meta.glob` in `src/lib/content.ts`. Markdown is rendered at build time by `src/lib/markdown.ts` (marked + Shiki dual themes). Post HTML is output with `{@html}`.
 - **Drafts:** unpublished posts live in `drafts/`, which is gitignored because the repo is public. To publish one, move it into `src/content/posts/` and remove `draft: true`.
 - **Frontmatter:** `title`, `date`, `tags[]`, plus optional `excerpt`, `updated`, `draft`, and `wpId` (the original WordPress ID, kept for redirects). The slug is the filename.
-- **Routes:** `/` (index), `/blog/[slug]`, `/tags`, `/tags/[tag]`, `/[page]` (pages such as `/about`), `/search` (Pagefind UI, loaded at runtime), `/rss.xml`, `/sitemap.xml`.
-- **Old URLs:** WordPress used plain permalinks (`/?p=464`, `/?page_id=12`, `/?cat=38`, `/?tag=x`, `/?feed=rss2`). `worker/index.ts` runs only for `/` (`run_worker_first` in `wrangler.jsonc`) and 301s these using `worker/redirects.json`, which the import script generates. Images keep their WordPress paths under `static/wp-content/uploads/` so old image links still work. Never rename or remove those paths.
+- **Routes:** `/` and `/page/[n]` (full posts, newest first, `POSTS_PER_PAGE` = 5), `/blog/[slug]`, `/tags`, `/tags/[tag]`, `/[page]` (pages such as `/about`), `/search?q=` (Pagefind UI, loaded at runtime and driven by the sidebar search box; its own input is hidden), `/rss.xml`, `/sitemap.xml`.
+- **Old URLs:** WordPress used plain permalinks (`/?p=464`, `/?page_id=12`, `/?cat=38`, `/?tag=x`, `/?feed=rss2`, `/?paged=2` → `/page/2`, `/?s=` → `/search?q=`). `worker/index.ts` runs only for `/` (`run_worker_first` in `wrangler.jsonc`) and 301s these using `worker/redirects.json`, which the import script generates. Images keep their WordPress paths under `static/wp-content/uploads/` so old image links still work. Never rename or remove those paths.
 - **Search:** Pagefind indexes only elements marked `data-pagefind-body`. Put that attribute on every new content template.
 - **Comments:** giscus, configured in `src/lib/config.ts` (Discussions category "Announcements", mapped by pathname).
 
@@ -38,7 +38,7 @@ Run `nvm use` (or `source ~/.nvm/nvm.sh && nvm use`) in every shell before npm c
 
 Load the `frontend-design` skill before any visual or UI change, and keep to the system below. The goal is a distinct identity, not a template. New UI should look like it belongs here, not like a generic blog theme.
 
-**Concept: the tapir's coat.** A tapir is dark at both ends with a pale saddle in the middle. That two-tone split is the brand's one bold move. It appears in the wordmark (`Wordmark.svelte`), in the favicon, and as the pale `--saddle` band behind each post title. Spend boldness there and keep everything else quiet. Don't add a second signature element.
+**Concept: the tapir's coat.** A tapir is dark at both ends with a pale saddle in the middle. That two-tone split is the brand's one bold move. It appears in the 20×12 pixel-art tapir icon (`Wordmark.svelte`, colours `--ink` / `--tapir-saddle`; the favicon uses the same sprite), and in the `--saddle` rule under each post header. The circuit-board banner photo (carried over from the WordPress site at the owner's request) is the visual centrepiece. Keep everything else quiet and don't add further decorative elements.
 
 **Colour.** Tokens are in `src/app.css`, and every colour must come from a token. Dark mode swaps values through `prefers-color-scheme`. Always check both modes.
 
@@ -56,7 +56,13 @@ Load the `frontend-design` skill before any visual or UI change, and keep to the
 - **Newsreader** (`--font-body`): long-form reading at about 19px with line-height 1.65.
 - **JetBrains Mono** (`--font-code`): real code only. Never use it for labels or metadata.
 
-**Layout.** One left-aligned column (`--measure: 42rem`, about 68 characters per line) using `.wrap`. There is no sidebar. On wide screens, code blocks break out about 3rem either side of the text column. The post index is a typographic list, with dates in a left gutter, hairline rules between items, and excerpts in `--muted`.
+**Layout (owner's preference: keep the classic blog layout of the old WordPress site).**
+- Header: tapir mark, site title and tagline, then nav (Home, Topics, About). Search is a box, not a nav tab.
+- Banner: `/wp-content/uploads/2020/04/cropped-tech-1-scaled-5.jpg` under the header, full shell width, `object-fit: cover`.
+- Body: a 68rem shell with a main column and a 17rem right sidebar. The sidebar has the search box (sticky on desktop) and Recent posts (the latest 5). Every page uses this layout (`src/routes/+layout.svelte`).
+- Home: **full posts** newest first (`HomeListing.svelte` + `PostFull.svelte`), 5 per page, with Older/Newer links. Tag pages use the compact `PostList.svelte` index.
+- Under 60rem it becomes one column: search box first, then content, then Recent posts.
+- Text in the main column is capped at `--measure` (48rem). Code blocks stay inside the column.
 
 **Avoid** (generic tells; do not introduce):
 - Card grids, drop shadows and gradient washes. Content is separated by space and hairline `--rule` borders.

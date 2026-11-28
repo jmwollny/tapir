@@ -8,6 +8,7 @@
 	--paper: #fafbfc;
 	--saddle: #e6eaf1;
 	--saddle-strong: #cfd6e3;
+	--tapir-saddle: #c7cfdc;
 	--link: #2445c7;
 	--focus: #e3a21a;
 	--muted: #586174;
@@ -18,7 +19,7 @@
 	--font-body: 'Newsreader Variable', Georgia, serif;
 	--font-code: 'JetBrains Mono Variable', ui-monospace, monospace;
 
-	--measure: 42rem;
+	--measure: 48rem;
 	color-scheme: light dark;
 }
 
@@ -28,6 +29,7 @@
 		--paper: #161b25;
 		--saddle: #222a38;
 		--saddle-strong: #364156;
+		--tapir-saddle: #4a566d;
 		--link: #93a9ff;
 		--muted: #a3acbd;
 		--rule: #2b3445;
@@ -50,7 +52,7 @@ body {
 	background: var(--paper);
 	color: var(--ink);
 	font-family: var(--font-body);
-	font-size: 1.1875rem;
+	font-size: 1.125rem;
 	line-height: 1.65;
 	font-optical-sizing: auto;
 	text-rendering: optimizeLegibility;
@@ -87,9 +89,9 @@ img {
 	height: auto;
 }
 
+/* Content sits in the main column of the layout; .wrap just keeps lines readable. */
 .wrap {
-	width: min(100% - 2.5rem, var(--measure));
-	margin-inline: auto;
+	max-width: var(--measure);
 }
 
 .visually-hidden {
@@ -173,15 +175,10 @@ img {
 	border-radius: 4px;
 }
 
-/* code blocks — wider than the text column on large screens */
+/* code blocks */
 .prose figure.code {
 	position: relative;
-	margin-inline: calc(min(0px, (var(--measure) - 100vw) / 2 + 1.25rem));
-}
-@media (min-width: 56rem) {
-	.prose figure.code {
-		margin-inline: -3rem;
-	}
+	margin-inline: 0;
 }
 .prose .code-lang {
 	position: absolute;

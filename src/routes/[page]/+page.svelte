@@ -13,6 +13,6 @@
 <style>
 	h1 {
 		font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
-		margin: 2.5rem 0 2rem;
+		margin: 0 0 2rem;
 	}
 </style>

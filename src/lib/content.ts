@@ -80,6 +80,15 @@ export function getPosts(): PostMeta[] {
 	return posts.map(({ html: _html, ...meta }) => meta);
 }
 
+export const POSTS_PER_PAGE = 5;
+
+/** Full posts for one page of the home page listing (page numbers start at 1). */
+export function getPostsPage(page: number) {
+	const totalPages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
+	const start = (page - 1) * POSTS_PER_PAGE;
+	return { posts: posts.slice(start, start + POSTS_PER_PAGE), page, totalPages };
+}
+
 export function getPost(slug: string): Post | undefined {
 	return posts.find((p) => p.slug === slug);
 }

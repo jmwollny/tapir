@@ -1,3 +1,3 @@
-import { getPosts } from '#lib/content.ts';
+import { getPostsPage } from '#lib/content.ts';
 
-export const load = () => ({ posts: getPosts() });
+export const load = () => getPostsPage(1);

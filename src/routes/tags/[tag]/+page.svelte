@@ -16,7 +16,7 @@
 	.back {
 		font-family: var(--font-ui);
 		font-size: 0.9rem;
-		margin: 2.5rem 0 0.5rem;
+		margin: 0 0 0.5rem;
 	}
 	h1 {
 		font-size: clamp(2rem, 1.5rem + 2vw, 3rem);

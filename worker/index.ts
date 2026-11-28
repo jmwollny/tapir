@@ -27,8 +27,12 @@ function oldWordPressTarget(url: URL): string | null {
 	if (q.has('cat')) return r.cat[q.get('cat')!] ?? '/tags';
 	if (q.has('tag')) return `/tags/${slugify(q.get('tag')!)}`;
 	if (q.has('feed')) return '/rss.xml';
-	if (q.has('s')) return '/search';
-	if (q.has('paged') || q.has('m') || q.has('author')) return '/';
+	if (q.has('s')) return `/search?q=${encodeURIComponent(q.get('s')!)}`;
+	if (q.has('paged')) {
+		const n = Number(q.get('paged'));
+		return Number.isInteger(n) && n > 1 ? `/page/${n}` : '/';
+	}
+	if (q.has('m') || q.has('author')) return '/';
 	return null;
 }
 
