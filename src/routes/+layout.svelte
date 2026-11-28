@@ -67,7 +67,8 @@
 			{@render children()}
 		</main>
 		<aside class="recent-slot" aria-label="Recent posts">
-			<RecentPosts posts={data.recent} />
+			<!-- The 404 fallback page has no layout data, so there may be nothing to list. -->
+			{#if data.recent?.length}<RecentPosts posts={data.recent} />{/if}
 		</aside>
 	</div>
 

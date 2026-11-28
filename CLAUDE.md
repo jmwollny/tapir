@@ -39,7 +39,7 @@ Run `nvm use` (or `source ~/.nvm/nvm.sh && nvm use`) in every shell before npm c
 
 Load the `frontend-design` skill before any visual or UI change, and keep to the system below. The goal is a distinct identity, not a template. New UI should look like it belongs here, not like a generic blog theme.
 
-**Concept: the tapir's coat.** A tapir is dark at both ends with a pale saddle in the middle. That two-tone split is the brand's one bold move. It appears in the 20×12 pixel-art tapir icon (`Wordmark.svelte`, colours `--ink` / `--tapir-saddle`; the favicon uses the same sprite), and in the `--saddle` rule under each post header. The circuit-board banner photo (carried over from the WordPress site at the owner's request) is the visual centrepiece. Keep everything else quiet and don't add further decorative elements.
+**Concept: the tapir's coat.** A tapir is dark at both ends with a pale saddle in the middle. That two-tone split is the brand's one bold move. It appears in the 20×12 pixel-art tapir icon (`Wordmark.svelte`, colours `--ink` / `--tapir-saddle`; the favicon uses the same sprite), and in the `--saddle` rule under each post header. The 404 page shows a large 40×23 pixel-art tapir under a cobalt question mark (`LostTapir.svelte`, same token colours; the eye blinks, which is off under reduced motion). The circuit-board banner photo (carried over from the WordPress site at the owner's request) is the visual centrepiece. Keep everything else quiet and don't add further decorative elements.
 
 **Colour.** Tokens are in `src/app.css`, and every colour must come from a token. Dark mode swaps values through `prefers-color-scheme`. Always check both modes.
 

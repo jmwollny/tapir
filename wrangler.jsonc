@@ -3,6 +3,9 @@
 	"name": "tapir",
 	"main": "worker/index.ts",
 	"compatibility_date": "2026-11-01",
+	// Local `wrangler dev` acts as localhost, not the real domain; otherwise the
+	// http->https redirect in the Worker loops forever on http://localhost.
+	"dev": { "host": "localhost" },
 	// The site lives at tapir.me.uk; no duplicate copy on workers.dev.
 	"workers_dev": false,
 	"preview_urls": false,
