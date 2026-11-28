@@ -1,0 +1,14 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "tapir",
+	"main": "worker/index.ts",
+	"compatibility_date": "2026-11-01",
+	"assets": {
+		"directory": "./build",
+		"binding": "ASSETS",
+		"not_found_handling": "404-page",
+		"html_handling": "auto-trailing-slash",
+		// Only the root URL goes through the Worker (to catch old ?p= links).
+		"run_worker_first": ["/"]
+	}
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://tapir.me.uk/sitemap.xml

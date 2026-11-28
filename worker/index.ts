@@ -1,0 +1,44 @@
+/**
+ * Cloudflare Worker in front of the static site.
+ *
+ * Static files in ./build are served directly by Cloudflare. This Worker only runs
+ * for "/" (see run_worker_first in wrangler.jsonc), because every old WordPress
+ * URL was a query string on the root: /?p=464, /?page_id=12, /?cat=38, /?tag=react,
+ * /?feed=rss2. Those are 301-redirected to the new URLs so links and search
+ * rankings carry over.
+ */
+import redirects from './redirects.json';
+
+interface Env {
+	ASSETS: { fetch: (req: Request) => Promise<Response> };
+}
+
+type Map = Record<string, string>;
+const r = redirects as { p: Map; page_id: Map; cat: Map; tag: Map };
+
+function slugify(s: string) {
+	return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function oldWordPressTarget(url: URL): string | null {
+	const q = url.searchParams;
+	if (q.has('p')) return r.p[q.get('p')!] ?? '/';
+	if (q.has('page_id')) return r.page_id[q.get('page_id')!] ?? '/';
+	if (q.has('cat')) return r.cat[q.get('cat')!] ?? '/tags';
+	if (q.has('tag')) return `/tags/${slugify(q.get('tag')!)}`;
+	if (q.has('feed')) return '/rss.xml';
+	if (q.has('s')) return '/search';
+	if (q.has('paged') || q.has('m') || q.has('author')) return '/';
+	return null;
+}
+
+export default {
+	async fetch(request: Request, env: Env): Promise<Response> {
+		const url = new URL(request.url);
+		if (url.pathname === '/') {
+			const target = oldWordPressTarget(url);
+			if (target) return Response.redirect(new URL(target, url.origin).toString(), 301);
+		}
+		return env.ASSETS.fetch(request);
+	}
+};
