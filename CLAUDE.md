@@ -80,7 +80,7 @@ Load the `frontend-design` skill before any visual or UI change, and keep to the
 1. ✅ SvelteKit scaffold, redirect Worker, giscus, and the GitHub repo.
 2. ✅ WordPress content imported (15 posts, About page, images, redirects); drafts kept in gitignored `drafts/`.
 3. ✅ Design: classic layout with banner and sidebar, pixel-art tapir, topic word cloud, post navigation.
-4. **TODO: go live on Cloudflare.** Connect the repo (Workers & Pages → Create → Import a repository → `jmwollny/tapir`; build `npm run build`, deploy `npx wrangler deploy`, env var `NODE_VERSION=24`), then test on the `*.workers.dev` URL: pages, search, comments, and old-URL redirects.
+4. ✅ Live on Cloudflare at https://tapir.jmwollny.workers.dev. **Auto-deploys on every push to `main`** (Cloudflare Workers Builds: build `npm run build`, deploy `npx wrangler deploy`, `NODE_VERSION=24`). Check a build under Workers & Pages → tapir → Deployments; `npm run deploy` still works for a manual deploy.
 5. **TODO: switch the domain.** Add `tapir.me.uk` to Cloudflare, change nameservers at 123-reg, attach the domain to the Worker, check `/?p=464` etc. redirect on the live domain. Install the giscus GitHub app if not done. Only then cancel Bluehost (keep the `.wpress` and Bluehost `.tar.gz` backups).
 
 In progress: `bodmacity.me.uk` (an older personal blog, also on Bluehost) is getting the same migration as a **separate project with its own design identity**. Don't reuse the tapir look for it.
