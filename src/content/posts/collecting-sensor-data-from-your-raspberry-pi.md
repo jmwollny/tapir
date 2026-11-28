@@ -2,13 +2,10 @@
 title: Easy as PI Weather Station - collecting the data
 date: 2020-05-26T12:57:19.000Z
 tags:
-  - pi
-  - python
-  - raspberry pi
-  - sensehat
-  - temperature
-  - tutorial
-  - weather station
+  - Python
+  - Raspberry Pi
+  - Weather station
+  - Tutorial
 wpId: 184
 ---
 

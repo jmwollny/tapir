@@ -17,6 +17,55 @@ import TurndownService from 'turndown';
 import { stringify } from 'yaml';
 
 const SITE_HOSTS = ['tapir.me.uk', 'www.tapir.me.uk'];
+// WordPress categories and tags are merged into one tidy set of topics.
+// Keys are lower-case WordPress names; null drops the term. Unlisted terms pass through unchanged.
+const TOPICS = {
+	javascript: 'JavaScript',
+	ecmascript: 'JavaScript',
+	es6: 'JavaScript',
+	classes: 'JavaScript',
+	inheritance: 'JavaScript',
+	prototype: 'JavaScript',
+	hoisting: 'JavaScript',
+	versions: 'JavaScript',
+	features: 'JavaScript',
+	json: 'JavaScript',
+	'node.js': 'Node.js',
+	api: 'APIs',
+	rest: 'APIs',
+	'web service': 'APIs',
+	graphql: 'GraphQL',
+	mongodb: 'MongoDB',
+	react: 'React',
+	state: 'React',
+	python: 'Python',
+	java: 'Java',
+	ai: 'AI',
+	pi: 'Raspberry Pi',
+	'raspberry pi': 'Raspberry Pi',
+	sensehat: 'Raspberry Pi',
+	temperature: 'Raspberry Pi',
+	'weather station': 'Weather station',
+	'data structure': 'Data structures',
+	tree: 'Data structures',
+	architecture: 'Software design',
+	patterns: 'Software design',
+	css: 'CSS',
+	ui: 'CSS',
+	animation: 'CSS',
+	chrome: 'Browser extensions',
+	extension: 'Browser extensions',
+	d3: 'Data visualisation',
+	charting: 'Data visualisation',
+	visualization: 'Data visualisation',
+	tutorial: 'Tutorial',
+	article: null
+};
+const topicFor = (name) => {
+	const key = name.toLowerCase();
+	return key in TOPICS ? TOPICS[key] : name;
+};
+
 const RESERVED = new Set(['blog', 'tags', 'search', 'rss.xml', 'sitemap.xml', 'wp-content', 'pagefind']);
 
 // ---------- args ----------
@@ -222,6 +271,7 @@ for (const c of channel['wp:category'] ?? []) {
 const redirects = { p: {}, page_id: {}, cat: {}, tag: {} };
 const usedSlugs = { post: new Set(), page: new Set() };
 const foundImages = new Set();
+const publishedTopics = new Set();
 const summary = { post: 0, page: 0, draft: 0, skipped: 0 };
 
 fs.mkdirSync(postsDir, { recursive: true });
@@ -270,10 +320,18 @@ for (const item of items) {
 
 	const tags = [];
 	for (const c of item.category ?? []) {
-		const name = decodeEntities(text(c)).trim();
-		if (!name || /^uncategori[sz]ed$/i.test(name)) continue;
-		if (!tags.some((t) => t.toLowerCase() === name.toLowerCase())) tags.push(name);
+		const original = decodeEntities(text(c)).trim();
+		if (!original || /^uncategori[sz]ed$/i.test(original)) continue;
+		const topic = topicFor(original);
+		// Old /?tag=<slug> links go to the merged topic (or the topic index if the term was dropped).
+		if (c['@domain'] === 'post_tag') {
+			const oldSlug = text(c['@nicename']) || slugify(original);
+			const target = topic ? `/tags/${slugify(topic)}` : '/tags';
+			if (target !== `/tags/${oldSlug}`) redirects.tag[oldSlug] = target;
+		}
+		if (topic && !tags.includes(topic)) tags.push(topic);
 	}
+	tags.sort((a, b) => (a === 'Tutorial') - (b === 'Tutorial') || a.localeCompare(b));
 
 	const date = text(item['wp:post_date_gmt']).startsWith('0000')
 		? text(item['wp:post_date'])
@@ -290,6 +348,7 @@ for (const item of items) {
 		summary.draft++;
 	} else {
 		redirects.p[id] = `/blog/${slug}`;
+		for (const t of tags) publishedTopics.add(`/tags/${slugify(t)}`);
 	}
 
 	const outDir = fm.draft ? draftsDir : postsDir;
@@ -298,8 +357,14 @@ for (const item of items) {
 }
 
 for (const [id, name] of Object.entries(catById)) {
-	if (!/^uncategori[sz]ed$/i.test(name)) redirects.cat[id] = `/tags/${slugify(name)}`;
+	if (/^uncategori[sz]ed$/i.test(name)) continue;
+	const topic = topicFor(name);
+	redirects.cat[id] = topic ? `/tags/${slugify(topic)}` : '/tags';
 }
+// A topic page only exists if a published post uses it; otherwise send old links to /tags.
+for (const kind of ['tag', 'cat'])
+	for (const [k, target] of Object.entries(redirects[kind]))
+		if (target !== '/tags' && !publishedTopics.has(target)) redirects[kind][k] = '/tags';
 fs.writeFileSync(path.join(root, 'worker/redirects.json'), JSON.stringify(redirects, null, '\t') + '\n');
 
 // ---------- images ----------

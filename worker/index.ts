@@ -25,7 +25,11 @@ function oldWordPressTarget(url: URL): string | null {
 	if (q.has('p')) return r.p[q.get('p')!] ?? '/';
 	if (q.has('page_id')) return r.page_id[q.get('page_id')!] ?? '/';
 	if (q.has('cat')) return r.cat[q.get('cat')!] ?? '/tags';
-	if (q.has('tag')) return `/tags/${slugify(q.get('tag')!)}`;
+	if (q.has('tag')) {
+		// Merged WordPress tags map to their new topic; others keep their slug.
+		const slug = slugify(q.get('tag')!);
+		return r.tag[slug] ?? `/tags/${slug}`;
+	}
 	if (q.has('feed')) return '/rss.xml';
 	if (q.has('s')) return `/search?q=${encodeURIComponent(q.get('s')!)}`;
 	if (q.has('paged')) {

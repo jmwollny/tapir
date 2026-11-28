@@ -2,10 +2,7 @@
 title: Javascript 5 versions and features
 date: 2020-04-09T11:31:57.000Z
 tags:
-  - ecmascript
-  - features
-  - Javascript
-  - versions
+  - JavaScript
 wpId: 68
 ---
 

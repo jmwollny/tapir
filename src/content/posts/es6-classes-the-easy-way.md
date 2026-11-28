@@ -2,12 +2,8 @@
 title: ES6 classes the easy way
 date: 2020-04-07T14:37:23.000Z
 tags:
-  - classes
-  - es6
-  - inheritance
-  - Javascript
-  - prototype
-  - tutorial
+  - JavaScript
+  - Tutorial
 wpId: 14
 ---
 

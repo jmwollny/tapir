@@ -2,12 +2,11 @@
 title: Easy as PI Weather Station - create a Node.js web service in 5 minutes
 date: 2020-06-09T10:44:46.000Z
 tags:
-  - Javascript
-  - node.js
-  - raspberry pi
-  - REST
-  - weather station
-  - web service
+  - APIs
+  - JavaScript
+  - Node.js
+  - Raspberry Pi
+  - Weather station
 wpId: 186
 ---
 

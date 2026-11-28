@@ -2,8 +2,7 @@
 title: An AI Agentic Systems quick start
 date: 2026-04-13T12:24:58.000Z
 tags:
-  - ai
-  - article
+  - AI
 wpId: 449
 ---
 

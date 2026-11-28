@@ -2,9 +2,8 @@
 title: Hoist away
 date: 2020-04-08T13:19:23.000Z
 tags:
-  - hoisting
-  - Javascript
-  - tutorial
+  - JavaScript
+  - Tutorial
 wpId: 51
 ---
 

@@ -2,9 +2,8 @@
 title: Binary Search Tree - Java implementation
 date: 2020-05-26T18:35:54.000Z
 tags:
-  - data structure
-  - java
-  - tree
+  - Data structures
+  - Java
 wpId: 227
 excerpt: This data structure is an important one to know. A Binary Search Tree
   allows you to maintain a data set in sorted order. This in turn allows you

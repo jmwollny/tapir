@@ -2,13 +2,11 @@
 title: Easy as PI Weather Station - putting it all together
 date: 2020-11-28T16:51:49.000Z
 tags:
-  - node.js
-  - pi
-  - raspberry pi
-  - REST
-  - tutorial
-  - weather station
-  - web service
+  - APIs
+  - Node.js
+  - Raspberry Pi
+  - Weather station
+  - Tutorial
 wpId: 317
 ---
 

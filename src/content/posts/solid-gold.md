@@ -2,9 +2,8 @@
 title: SOLID gold
 date: 2026-04-20T09:00:00.000Z
 tags:
-  - architecture
-  - patterns
-  - tutorial
+  - Software design
+  - Tutorial
 wpId: 464
 ---
 

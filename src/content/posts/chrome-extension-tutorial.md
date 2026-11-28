@@ -2,10 +2,8 @@
 title: Write your own Chrome extension
 date: 2020-05-13T16:31:52.000Z
 tags:
-  - chrome
-  - extension
-  - Javascript
-  - json
+  - Browser extensions
+  - JavaScript
 wpId: 129
 ---
 

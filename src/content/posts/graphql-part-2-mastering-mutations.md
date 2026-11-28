@@ -2,9 +2,9 @@
 title: GraphQL Part 2 - Mastering Mutations
 date: 2026-04-15T14:17:41.000Z
 tags:
-  - api
-  - graphql
-  - tutorial
+  - APIs
+  - GraphQL
+  - Tutorial
 wpId: 503
 ---
 

@@ -2,9 +2,9 @@
 title: GraphQL Part 3 - Persistence with MongoDB
 date: 2026-04-15T17:14:49.000Z
 tags:
-  - graphql
-  - mongodb
-  - tutorial
+  - GraphQL
+  - MongoDB
+  - Tutorial
 wpId: 511
 ---
 

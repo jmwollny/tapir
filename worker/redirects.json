@@ -27,5 +27,34 @@
 		"38": "/tags/react",
 		"42": "/tags/ai"
 	},
-	"tag": {}
+	"tag": {
+		"classes": "/tags/javascript",
+		"es6": "/tags/javascript",
+		"inheritance": "/tags/javascript",
+		"prototype": "/tags/javascript",
+		"hoisting": "/tags/javascript",
+		"ecmascript": "/tags/javascript",
+		"features": "/tags/javascript",
+		"versions": "/tags/javascript",
+		"chrome": "/tags/browser-extensions",
+		"extension": "/tags/browser-extensions",
+		"json": "/tags/javascript",
+		"pi": "/tags/raspberry-pi",
+		"sensehat": "/tags/raspberry-pi",
+		"temperature": "/tags/raspberry-pi",
+		"rest": "/tags/apis",
+		"web-service": "/tags/apis",
+		"charting": "/tags",
+		"d3": "/tags",
+		"visualization": "/tags",
+		"animation": "/tags/css",
+		"ui": "/tags/css",
+		"data-structure": "/tags/data-structures",
+		"tree": "/tags/data-structures",
+		"article": "/tags",
+		"architecture": "/tags/software-design",
+		"patterns": "/tags/software-design",
+		"api": "/tags/apis",
+		"state": "/tags/react"
+	}
 }

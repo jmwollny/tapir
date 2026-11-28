@@ -2,9 +2,7 @@
 title: The four levels of a logon dialog
 date: 2020-05-27T15:04:54.000Z
 tags:
-  - animation
-  - css
-  - ui
+  - CSS
 wpId: 225
 ---
 

@@ -4,8 +4,7 @@ title: React state management simplified – choose the right state strategy in 
 date: 2026-04-27T09:00:00.000Z
 tags:
   - React
-  - state
-  - tutorial
+  - Tutorial
 wpId: 543
 ---
 

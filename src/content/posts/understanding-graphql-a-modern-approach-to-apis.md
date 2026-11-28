@@ -2,9 +2,9 @@
 title: GraphQL Part 1 - A Modern Approach to APIs
 date: 2026-04-14T08:55:59.000Z
 tags:
-  - api
-  - graphql
-  - tutorial
+  - APIs
+  - GraphQL
+  - Tutorial
 wpId: 469
 ---
 
