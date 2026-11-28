@@ -7,11 +7,11 @@ export const site = {
 	github: 'https://github.com/jmwollny'
 };
 
-// Giscus comments (https://giscus.app). repoId/categoryId are filled in once
-// the GitHub repo has Discussions enabled and the giscus app installed.
+// Giscus comments (https://giscus.app), stored in this repo's GitHub Discussions.
+// Requires the giscus GitHub app to be installed on the repo.
 export const giscus = {
 	repo: 'jmwollny/tapir',
-	repoId: '',
-	category: 'Comments',
-	categoryId: ''
+	repoId: 'R_kgDOV_CJrQ',
+	category: 'Announcements',
+	categoryId: 'DIC_kwDOV_CJrc4DMKN3'
 };
