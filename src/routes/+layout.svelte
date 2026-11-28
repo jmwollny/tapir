@@ -4,6 +4,7 @@
 	import Wordmark from '#lib/components/Wordmark.svelte';
 	import SearchBox from '#lib/components/SearchBox.svelte';
 	import RecentPosts from '#lib/components/RecentPosts.svelte';
+	import BackToTop from '#lib/components/BackToTop.svelte';
 	import { site } from '#lib/config.ts';
 	import { page } from '$app/state';
 	import type { LayoutProps } from './$types';
@@ -29,7 +30,7 @@
 
 <a class="skip visually-hidden" href="#main">Skip to content</a>
 
-<div class="shell">
+<div class="shell" id="top">
 	<header class="site-header">
 		<div class="brand">
 			<Wordmark />
@@ -75,6 +76,8 @@
 		<p class="links"><a href="/rss.xml">RSS feed</a><a href={site.github}>GitHub</a></p>
 	</footer>
 </div>
+
+<BackToTop />
 
 <style>
 	.skip:focus {
