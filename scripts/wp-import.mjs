@@ -4,7 +4,7 @@
  *
  *   npm run import:wp -- <export.xml> [--uploads <path/to/wp-content/uploads>] [--download]
  *
- *  - Posts  -> src/content/posts/<slug>.md
+ *  - Posts  -> src/content/posts/<slug>.md (unpublished drafts -> drafts/<slug>.md, gitignored)
  *  - Pages  -> src/content/pages/<slug>.md
  *  - Images -> static/wp-content/uploads/... (same paths as WordPress, so old image links keep working)
  *              copied from --uploads, or fetched from the live site with --download
@@ -31,6 +31,9 @@ if (!xmlPath) {
 
 const root = path.resolve(import.meta.dirname, '..');
 const postsDir = path.join(root, 'src/content/posts');
+// Unpublished WordPress drafts go here instead: the folder is gitignored, so they stay private.
+// To publish one, move it into src/content/posts and remove `draft: true`.
+const draftsDir = path.join(root, 'drafts');
 const pagesDir = path.join(root, 'src/content/pages');
 const staticDir = path.join(root, 'static');
 
@@ -99,8 +102,47 @@ function localiseUrls(html, found) {
 	);
 }
 
+const LANG_ALIASES = { jscript: 'javascript', js: 'javascript', plain: '', text: '', shell: 'bash', xml: 'html' };
+const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const codeBlock = (code, lang = '') => {
+	const l = LANG_ALIASES[lang] ?? lang;
+	return `<pre><code class="language-${l}">${escapeHtml(code)}</code></pre>`;
+};
+const blockAttrs = (json) => {
+	try {
+		return JSON.parse(json);
+	} catch {
+		return {};
+	}
+};
+
+/** Replace code-highlighting plugin blocks with plain <pre><code>, using the source code and
+ *  language stored in the block's JSON attributes (the rendered HTML is pre-coloured and duplicated). */
+function normaliseBlocks(html) {
+	return (
+		html
+			// Code Block Pro: attrs hold {"code": "...", "language": "..."}
+			.replace(
+				/<!-- wp:kevinbatdorf\/code-block-pro (\{[\s\S]*?\}) (?:\/)?-->([\s\S]*?)<!-- \/wp:kevinbatdorf\/code-block-pro -->/g,
+				(_m, json, inner) => {
+					const a = blockAttrs(json);
+					const code =
+						a.code ?? decodeEntities((inner.match(/<textarea[^>]*>([\s\S]*?)<\/textarea>/) ?? [])[1] ?? '');
+					return codeBlock(code, a.language ?? '');
+				}
+			)
+			// SyntaxHighlighter Evolved / Prismatic: language in attrs, code in the <pre>
+			.replace(
+				/<!-- wp:(?:syntaxhighlighter\/code|prismatic\/blocks) (\{[\s\S]*?\}) -->\s*<pre[^>]*>(?:<code[^>]*>)?([\s\S]*?)(?:<\/code>)?<\/pre>\s*<!-- \/wp:(?:syntaxhighlighter\/code|prismatic\/blocks) -->/g,
+				(_m, json, code) => codeBlock(decodeEntities(code), blockAttrs(json).language ?? '')
+			)
+			// Jetpack related posts: renders nothing but an empty heading in the export
+			.replace(/<!-- wp:jetpack\/related-posts[\s\S]*?<!-- \/wp:jetpack\/related-posts -->/g, '')
+	);
+}
+
 function stripWordPressCruft(html) {
-	return html
+	return normaliseBlocks(html)
 		.replace(/<!--\s*\/?wp:[\s\S]*?-->/g, '') // Gutenberg block comments
 		.replace(/<!--more-->/g, '')
 		.replace(/\s(?:srcset|sizes|data-(?!enlighter-language|lang\b)[\w-]+)="[^"]*"/g, '')
@@ -120,6 +162,10 @@ const turndown = new TurndownService({
 	emDelimiter: '_',
 	hr: '---'
 });
+
+// Text that mentions tags (e.g. "wrap it in <pre> tags") must stay text, not become HTML.
+const baseEscape = turndown.escape.bind(turndown);
+turndown.escape = (str) => baseEscape(str).replace(/</g, '&lt;');
 
 function codeLanguage(node) {
 	const code = node.querySelector?.('code');
@@ -148,6 +194,16 @@ turndown.addRule('figureCaption', {
 	replacement: (_c, node) => `\n\n${node.outerHTML}\n\n`
 });
 
+// <code><a href="…">manifest.json</a></code> -> [`manifest.json`](…), not a link trapped inside backticks.
+turndown.addRule('linkInCode', {
+	filter: (node) =>
+		node.nodeName === 'CODE' && node.parentNode?.nodeName !== 'PRE' && !!node.querySelector('a'),
+	replacement: (_c, node) => {
+		const a = node.querySelector('a');
+		return `[\`${node.textContent}\`](${a.getAttribute('href')})`;
+	}
+});
+
 function toMarkdown(html, foundImages) {
 	const cleaned = localiseUrls(autop(stripWordPressCruft(html)), foundImages);
 	return turndown
@@ -169,6 +225,7 @@ const foundImages = new Set();
 const summary = { post: 0, page: 0, draft: 0, skipped: 0 };
 
 fs.mkdirSync(postsDir, { recursive: true });
+fs.mkdirSync(draftsDir, { recursive: true });
 fs.mkdirSync(pagesDir, { recursive: true });
 // Remove the scaffold placeholders.
 for (const f of [path.join(postsDir, 'hello-sveltekit.md'), path.join(pagesDir, 'about.md')])
@@ -185,17 +242,28 @@ for (const item of items) {
 
 	const id = text(item['wp:post_id']);
 	const title = decodeEntities(text(item.title)).trim() || `Untitled ${id}`;
-	let slug = slugify(decodeURIComponent(text(item['wp:post_name']))) || slugify(title) || `post-${id}`;
+	// Unpublished pages (e.g. WordPress's default privacy-policy draft) are not imported.
+	if (type === 'page' && status !== 'publish') {
+		summary.skipped++;
+		continue;
+	}
+	// Pages take their URL from the title (WordPress often leaves slugs like "sample-page-2").
+	let slug =
+		(type === 'page' ? slugify(title) : slugify(decodeURIComponent(text(item['wp:post_name'])))) ||
+		slugify(title) ||
+		`post-${id}`;
 	if (type === 'page' && RESERVED.has(slug)) slug = `${slug}-page`;
 	while (usedSlugs[type].has(slug)) slug = `${slug}-${id}`;
 	usedSlugs[type].add(slug);
 
-	const body = toMarkdown(text(item['content:encoded']), foundImages);
+	// Only published content's images are copied into static/ (the repo is public). A draft's
+	// images keep their /wp-content/uploads/ paths; copy them over when the draft is published.
+	const body = toMarkdown(text(item['content:encoded']), status === 'publish' ? foundImages : new Set());
 	const excerptHtml = text(item['excerpt:encoded']).trim();
 
 	if (type === 'page') {
 		fs.writeFileSync(path.join(pagesDir, `${slug}.md`), `---\n${stringify({ title, wpId: Number(id) })}---\n\n${body}\n`);
-		if (status === 'publish') redirects.page_id[id] = `/${slug}`;
+		redirects.page_id[id] = `/${slug}`;
 		summary.page++;
 		continue;
 	}
@@ -224,7 +292,8 @@ for (const item of items) {
 		redirects.p[id] = `/blog/${slug}`;
 	}
 
-	fs.writeFileSync(path.join(postsDir, `${slug}.md`), `---\n${stringify(fm)}---\n\n${body}\n`);
+	const outDir = fm.draft ? draftsDir : postsDir;
+	fs.writeFileSync(path.join(outDir, `${slug}.md`), `---\n${stringify(fm)}---\n\n${body}\n`);
 	summary.post++;
 }
 
@@ -234,6 +303,13 @@ for (const [id, name] of Object.entries(catById)) {
 fs.writeFileSync(path.join(root, 'worker/redirects.json'), JSON.stringify(redirects, null, '\t') + '\n');
 
 // ---------- images ----------
+// Posts reference resized copies (photo-1024x559.png). Also keep each full-size original,
+// since old links from search engines or social shares may point straight at it.
+for (const rel of [...foundImages]) {
+	const original = rel.replace(/-\d+x\d+(\.\w+)$/, '$1');
+	if (original !== rel && uploadsDir && fs.existsSync(path.join(uploadsDir, original.replace(/^\/wp-content\/uploads\//, ''))))
+		foundImages.add(original);
+}
 let copied = 0;
 let downloaded = 0;
 const missing = [];

@@ -19,6 +19,7 @@ Run `nvm use` (or `source ~/.nvm/nvm.sh && nvm use`) in every shell before npm c
 
 - **Everything is prerendered** (`prerender = true` in `src/routes/+layout.ts`, `adapter-static`, `strict: true`). There is no server runtime. Any new `+server.ts` needs its own `export const prerender = true`, and dynamic routes need `entries`.
 - **Content** lives in `src/content/posts/*.md` and `src/content/pages/*.md`, loaded with `import.meta.glob` in `src/lib/content.ts`. Markdown is rendered at build time by `src/lib/markdown.ts` (marked + Shiki dual themes). Post HTML is output with `{@html}`.
+- **Drafts:** unpublished posts live in `drafts/`, which is gitignored because the repo is public. To publish one, move it into `src/content/posts/` and remove `draft: true`.
 - **Frontmatter:** `title`, `date`, `tags[]`, plus optional `excerpt`, `updated`, `draft`, and `wpId` (the original WordPress ID, kept for redirects). The slug is the filename.
 - **Routes:** `/` (index), `/blog/[slug]`, `/tags`, `/tags/[tag]`, `/[page]` (pages such as `/about`), `/search` (Pagefind UI, loaded at runtime), `/rss.xml`, `/sitemap.xml`.
 - **Old URLs:** WordPress used plain permalinks (`/?p=464`, `/?page_id=12`, `/?cat=38`, `/?tag=x`, `/?feed=rss2`). `worker/index.ts` runs only for `/` (`run_worker_first` in `wrangler.jsonc`) and 301s these using `worker/redirects.json`, which the import script generates. Images keep their WordPress paths under `static/wp-content/uploads/` so old image links still work. Never rename or remove those paths.

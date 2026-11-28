@@ -219,3 +219,32 @@ img {
 		animation: none !important;
 	}
 }
+
+/* ---------- Content imported from WordPress ---------- */
+.prose .wp-block-image,
+.prose .wp-block-video {
+	text-align: center;
+}
+.prose .wp-block-image figcaption,
+.prose .wp-block-video figcaption {
+	text-align: center;
+}
+.prose video {
+	max-width: 100%;
+	border-radius: 6px;
+}
+.prose .wp-block-gallery {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+	gap: 1rem;
+	align-items: start;
+}
+.prose .wp-block-gallery figure {
+	margin: 0;
+}
+.prose .wp-block-table {
+	overflow-x: auto;
+}
+.prose .wp-block-table table {
+	background: none !important;
+}

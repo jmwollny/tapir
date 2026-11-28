@@ -33,7 +33,7 @@ excerpt: Optional one-line summary (otherwise the first paragraph is used).
 Post body in Markdown. Fenced code blocks get syntax highlighting.
 ```
 
-Images go in `static/images/` and are referenced as `/images/name.png`. Add `draft: true` to hide a post.
+Images go in `static/images/` and are referenced as `/images/name.png`. Add `draft: true` to hide a post, or keep work in progress in `drafts/` (gitignored, never published).
 
 ## Import from WordPress
 

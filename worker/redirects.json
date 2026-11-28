@@ -1,1 +1,31 @@
-{ "p": {}, "page_id": {}, "cat": {}, "tag": {} }
+{
+	"p": {
+		"14": "/blog/es6-classes-the-easy-way",
+		"51": "/blog/hoist-away",
+		"68": "/blog/javascript-versions-and-features",
+		"129": "/blog/chrome-extension-tutorial",
+		"184": "/blog/collecting-sensor-data-from-your-raspberry-pi",
+		"186": "/blog/creating-a-server-using-node-js-on-your-raspberry-pi-part-1",
+		"225": "/blog/the-four-levels-of-a-logon-dialog",
+		"227": "/blog/binary-search-tree-java-implementation",
+		"317": "/blog/easy-as-pi-weather-station-putting-it-all-together",
+		"449": "/blog/an-ai-agentic-systems-quick-start",
+		"464": "/blog/solid-gold",
+		"469": "/blog/understanding-graphql-a-modern-approach-to-apis",
+		"503": "/blog/graphql-part-2-mastering-mutations",
+		"511": "/blog/graphql-part-3-persistence-with-mongodb",
+		"543": "/blog/react-state-management-simplified-choose-the-right-state-strategy-in-5-minutes"
+	},
+	"page_id": {
+		"12": "/about"
+	},
+	"cat": {
+		"2": "/tags/javascript",
+		"25": "/tags/java",
+		"29": "/tags/css",
+		"37": "/tags/tutorial",
+		"38": "/tags/react",
+		"42": "/tags/ai"
+	},
+	"tag": {}
+}

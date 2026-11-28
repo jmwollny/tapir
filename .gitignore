@@ -28,3 +28,6 @@ vite.config.ts.timestamp-*
 *.xml
 !static/**/*.xml
 .wrangler/
+
+# Unpublished drafts (kept local, repo is public)
+/drafts/
