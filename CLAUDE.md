@@ -1,0 +1,76 @@
+# tapir.me.uk — Jonathan's Tech Blog
+
+Static SvelteKit blog replacing a WordPress site on Bluehost. Hosted free on Cloudflare (Workers static assets). Domain registered at 123-reg; DNS moves to Cloudflare by changing nameservers. GitHub: `jmwollny/tapir` (public, so giscus works).
+
+## Commands
+
+```sh
+nvm use                 # Node 24 — required. SvelteKit 3 needs Node >= 22.17; the system default is 20.
+npm run dev             # http://localhost:5173 (search is unavailable in dev)
+npm run build           # vite build + pagefind index -> ./build
+npx svelte-check --tsconfig ./tsconfig.json   # must report 0 errors and 0 warnings
+npx wrangler dev        # serve ./build through the redirect Worker, as in production
+npm run import:wp -- wp-export/<file>.xml --uploads wp-export/uploads   # or --download
+```
+
+Run `nvm use` (or `source ~/.nvm/nvm.sh && nvm use`) in every shell before npm commands.
+
+## Architecture
+
+- **Everything is prerendered** (`prerender = true` in `src/routes/+layout.ts`, `adapter-static`, `strict: true`). There is no server runtime. Any new `+server.ts` needs its own `export const prerender = true`, and dynamic routes need `entries`.
+- **Content** lives in `src/content/posts/*.md` and `src/content/pages/*.md`, loaded with `import.meta.glob` in `src/lib/content.ts`. Markdown is rendered at build time by `src/lib/markdown.ts` (marked + Shiki dual themes). Post HTML is output with `{@html}`.
+- **Frontmatter:** `title`, `date`, `tags[]`, plus optional `excerpt`, `updated`, `draft`, and `wpId` (the original WordPress ID, kept for redirects). The slug is the filename.
+- **Routes:** `/` (index), `/blog/[slug]`, `/tags`, `/tags/[tag]`, `/[page]` (pages such as `/about`), `/search` (Pagefind UI, loaded at runtime), `/rss.xml`, `/sitemap.xml`.
+- **Old URLs:** WordPress used plain permalinks (`/?p=464`, `/?page_id=12`, `/?cat=38`, `/?tag=x`, `/?feed=rss2`). `worker/index.ts` runs only for `/` (`run_worker_first` in `wrangler.jsonc`) and 301s these using `worker/redirects.json`, which the import script generates. Images keep their WordPress paths under `static/wp-content/uploads/` so old image links still work. Never rename or remove those paths.
+- **Search:** Pagefind indexes only elements marked `data-pagefind-body`. Put that attribute on every new content template.
+- **Comments:** giscus, configured in `src/lib/config.ts` (Discussions category "Announcements", mapped by pathname).
+
+## Code conventions
+
+- Svelte 5 runes only (`$props`, `$state`, `$derived`, `$effect`). Do not use `export let` or stores.
+- SvelteKit 3: plugin config is in `vite.config.ts` (there is no `svelte.config.js`). Use `$app/state`, not `$app/stores`.
+- Import from `src/lib` through the `#lib` subpath import **with the file extension**: `#lib/content.ts`, `#lib/components/PostList.svelte`. Without the extension, svelte-check fails.
+- Keep site-wide values (title, URLs, giscus IDs) in `src/lib/config.ts` rather than hard-coding them.
+- WordPress export/backup files live in `wp-export/`, which is gitignored. Never commit them.
+
+## Design system
+
+Load the `frontend-design` skill before any visual or UI change, and keep to the system below. The goal is a distinct identity, not a template. New UI should look like it belongs here, not like a generic blog theme.
+
+**Concept: the tapir's coat.** A tapir is dark at both ends with a pale saddle in the middle. That two-tone split is the brand's one bold move. It appears in the wordmark (`Wordmark.svelte`), in the favicon, and as the pale `--saddle` band behind each post title. Spend boldness there and keep everything else quiet. Don't add a second signature element.
+
+**Colour.** Tokens are in `src/app.css`, and every colour must come from a token. Dark mode swaps values through `prefers-color-scheme`. Always check both modes.
+
+| Token | Light | Role |
+|---|---|---|
+| `--ink` | `#1e2533` | Text, wordmark, active nav (a slate ink, not near-black) |
+| `--paper` | `#fafbfc` | Page background (cool, never cream) |
+| `--saddle` / `--saddle-strong` | `#e6eaf1` / `#cfd6e3` | Post header band, tag pills, link hover underline |
+| `--link` | `#2445c7` | Links, the only saturated colour on the page |
+| `--focus` | `#e3a21a` | Keyboard focus ring only |
+| `--muted`, `--rule`, `--code-bg` | | Secondary text, hairlines, code surfaces |
+
+**Type.** All fonts are self-hosted via `@fontsource-variable`, with no Google Fonts requests.
+- **Schibsted Grotesk** (`--font-ui`): headings, nav, dates and UI. Headlines are heavy (750–800), with tight negative tracking and `text-wrap: balance`. Large headlines are the main type moment.
+- **Newsreader** (`--font-body`): long-form reading at about 19px with line-height 1.65.
+- **JetBrains Mono** (`--font-code`): real code only. Never use it for labels or metadata.
+
+**Layout.** One left-aligned column (`--measure: 42rem`, about 68 characters per line) using `.wrap`. There is no sidebar. On wide screens, code blocks break out about 3rem either side of the text column. The post index is a typographic list, with dates in a left gutter, hairline rules between items, and excerpts in `--muted`.
+
+**Avoid** (generic tells; do not introduce):
+- Card grids, drop shadows and gradient washes. Content is separated by space and hairline `--rule` borders.
+- All-caps or letter-spaced eyebrow labels above headings, and numbered markers (01/02) unless the content really is a sequence.
+- Meta text joined with `·`, `→` on link text, and accenting a single word in a headline.
+- A cream-and-terracotta or black-and-neon palette, or monospace for small labels.
+- Scroll/entrance animations. Motion only responds to the user (the link underline grows on hover) and is turned off under `prefers-reduced-motion`.
+
+**Quality floor:** works on mobile (index dates stack under 40rem), visible `:focus-visible` ring, skip link, AA contrast in both themes, alt text on images, and sentence-case copy in plain words. Error and empty states tell the reader what to do next.
+
+## Migration status
+
+1. ✅ SvelteKit scaffold, redirect Worker, giscus, and the GitHub repo.
+2. ⏳ Import WordPress content: needs a WXR export (WP Admin → Tools → Export) in `wp-export/`, then a review of the converted Markdown (code-block languages, images, embeds).
+3. ⏳ Connect the repo in Cloudflare (Workers → import from GitHub; build `npm run build`, deploy `npx wrangler deploy`), then test on `*.workers.dev`.
+4. ⏳ Add `tapir.me.uk` to Cloudflare DNS, switch nameservers at 123-reg, check the old URLs redirect, then cancel Bluehost.
+
+Next up: `bodmacity.me.uk` (an older personal blog, also on Bluehost) will get the same migration as a **separate project with its own design identity**. Don't reuse the tapir look for it.
