@@ -82,6 +82,7 @@ Load the `frontend-design` skill before any visual or UI change, and keep to the
 3. ✅ Design: classic layout with banner and sidebar, pixel-art tapir, topic word cloud, post navigation.
 4. ✅ Live at **https://tapir.me.uk** (Cloudflare Worker custom domains; `www` and `http://` redirect to `https://tapir.me.uk` in `worker/index.ts`; workers.dev is off). **Auto-deploys on every push to `main`** (Cloudflare Workers Builds: build `npm run build`, deploy `npx wrangler deploy`, `NODE_VERSION=24`). `npm run deploy` still works for a manual deploy.
 5. ✅ DNS moved to Cloudflare (nameservers `ignat`/`ximena`.ns.cloudflare.com; tapir.me.uk is registered at 123-reg). All Bluehost DNS records were removed; the zone only holds the Worker-managed records, including `bodmacity.tapir.me.uk`, which the bodmacity Worker redirects to bodmacity.me.uk.
-6. **TODO:** install the giscus GitHub app on `jmwollny/tapir` (comments don't show until then). Then cancel Bluehost, keeping the `.wpress` and Bluehost `.tar.gz` backups.
+6. ✅ giscus GitHub app installed on `jmwollny/tapir`; comments work.
+7. **TODO:** cancel Bluehost, keeping the `.wpress` and Bluehost `.tar.gz` backups.
 
 `bodmacity.me.uk` (the owner's family blog, also formerly on Bluehost) got the same migration in `~/code/bodmacity` as a **separate project with its own design identity**. Don't reuse the tapir look for it.
