@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { formatDate } from '#lib/format.ts';
 
-	let { posts }: { posts: { slug: string; title: string; date: string }[] } = $props();
+	let { posts }: { posts: { slug: string; title: string; date: string; readingMinutes: number }[] } = $props();
 </script>
 
 <section aria-labelledby="recent-heading">
@@ -10,7 +10,10 @@
 		{#each posts as post (post.slug)}
 			<li>
 				<a href="/blog/{post.slug}">{post.title}</a>
-				<time datetime={post.date}>{formatDate(post.date)}</time>
+				<p class="meta">
+					<time datetime={post.date}>{formatDate(post.date)}</time>
+					<span>{post.readingMinutes} min read</span>
+				</p>
 			</li>
 		{/each}
 	</ul>
@@ -42,9 +45,10 @@
 	a:hover {
 		color: var(--link);
 	}
-	time {
-		display: block;
-		margin-top: 0.2rem;
+	.meta {
+		display: flex;
+		gap: 0.9rem;
+		margin: 0.2rem 0 0;
 		font-size: 0.8rem;
 		color: var(--muted);
 	}
