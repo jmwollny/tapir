@@ -14,7 +14,8 @@
 		"469": "/blog/understanding-graphql-a-modern-approach-to-apis",
 		"503": "/blog/graphql-part-2-mastering-mutations",
 		"511": "/blog/graphql-part-3-persistence-with-mongodb",
-		"543": "/blog/react-state-management-simplified-choose-the-right-state-strategy-in-5-minutes"
+		"543": "/blog/react-state-management-simplified-choose-the-right-state-strategy-in-5-minutes",
+		"531": "/blog/graphql-part-4-let-s-build-the-authentication-layer"
 	},
 	"page_id": {
 		"12": "/about"
