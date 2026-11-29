@@ -12,7 +12,10 @@ export const GET = () => {
 		.map((meta) => {
 			const post = getPost(meta.slug)!;
 			const link = `${site.url}/blog/${post.slug}`;
-			const html = post.html.replace(/(src|href)="\//g, `$1="${site.url}/`);
+			const html = post.html
+				// Feed readers can't run the copy script, so drop its button.
+				.replace(/<button type="button" class="code-copy"[^>]*>Copy<\/button>/g, '')
+				.replace(/(src|href)="\//g, `$1="${site.url}/`);
 			return `<item>
 	<title>${esc(post.title)}</title>
 	<link>${link}</link>

@@ -26,43 +26,33 @@
 		'..........DDDD..DDDD........DDDD.DDDD...',
 		'......----------------------------------'
 	];
-	const CLASS: Record<string, string> = { D: 'd', S: 's', E: 'e', Q: 'q', '-': 'g' };
-	const pixels = SPRITE.flatMap((row, y) =>
-		[...row].flatMap((c, x) => (c in CLASS ? [{ x, y, cls: CLASS[c] }] : []))
-	);
+	const PALETTE = {
+		D: 'var(--ink)',
+		S: 'var(--tapir-saddle)',
+		E: 'var(--paper)',
+		Q: 'var(--link)',
+		'-': 'var(--rule)'
+	};
 </script>
 
-<svg class="lost-tapir" viewBox="0 0 40 23" shape-rendering="crispEdges" role="img" aria-label="A pixel-art tapir looking puzzled under a question mark">
-	{#each pixels as p}
-		<rect x={p.x} y={p.y} width="1.02" height="1.02" class={p.cls} />
-	{/each}
-</svg>
+<script lang="ts">
+	import PixelSprite from './PixelSprite.svelte';
+</script>
+
+<PixelSprite
+	class="lost-tapir"
+	rows={SPRITE}
+	palette={PALETTE}
+	width="min(100%, 30rem)"
+	label="A pixel-art tapir looking puzzled under a question mark"
+/>
 
 <style>
-	.lost-tapir {
-		display: block;
-		width: min(100%, 30rem);
-		height: auto;
-		image-rendering: pixelated;
-	}
-	.d {
-		fill: var(--ink);
-	}
-	.s {
-		fill: var(--tapir-saddle);
-	}
-	.q {
-		fill: var(--link);
-	}
-	.g {
-		fill: var(--rule);
-	}
 	/* The eye blinks now and then: the page's one bit of motion. */
-	.e {
-		fill: var(--paper);
-		animation: blink 5s steps(1, end) infinite;
+	:global(.lost-tapir [data-px='E']) {
+		animation: lost-tapir-blink 5s steps(1, end) infinite;
 	}
-	@keyframes blink {
+	@keyframes -global-lost-tapir-blink {
 		0%,
 		93%,
 		97% {
@@ -74,7 +64,7 @@
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.e {
+		:global(.lost-tapir [data-px='E']) {
 			animation: none;
 		}
 	}

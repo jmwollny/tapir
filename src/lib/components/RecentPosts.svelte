@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { formatDate } from '#lib/format.ts';
+	import PostMeta from './PostMeta.svelte';
 
 	let { posts }: { posts: { slug: string; title: string; date: string; readingMinutes: number }[] } = $props();
 </script>
@@ -10,10 +10,7 @@
 		{#each posts as post (post.slug)}
 			<li>
 				<a href="/blog/{post.slug}">{post.title}</a>
-				<p class="meta">
-					<time datetime={post.date}>{formatDate(post.date)}</time>
-					<span>{post.readingMinutes} min read</span>
-				</p>
+				<PostMeta date={post.date} readingMinutes={post.readingMinutes} compact />
 			</li>
 		{/each}
 	</ul>
@@ -44,12 +41,5 @@
 	}
 	a:hover {
 		color: var(--link);
-	}
-	.meta {
-		display: flex;
-		gap: 0.9rem;
-		margin: 0.2rem 0 0;
-		font-size: 0.8rem;
-		color: var(--muted);
 	}
 </style>

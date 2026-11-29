@@ -21,7 +21,9 @@ const marked = new Marked({
 				defaultColor: false
 			});
 			const label = language === 'text' ? '' : `<span class="code-lang">${language}</span>`;
-			return `<figure class="code">${label}${html}</figure>`;
+			// The button is hidden until JavaScript runs; src/lib/copy-code.ts makes it work.
+			const copy = `<button type="button" class="code-copy" aria-live="polite" data-pagefind-ignore>Copy</button>`;
+			return `<figure class="code"><div class="code-bar">${label}${copy}</div>${html}</figure>`;
 		},
 		image({ href, title, text }) {
 			const esc = (s: string) => s.replace(/"/g, "&quot;");

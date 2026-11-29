@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Post } from '#lib/content.ts';
+	import { scrollBehavior } from '#lib/motion.ts';
 	import PostFull from './PostFull.svelte';
 
 	let { posts, page, totalPages }: { posts: Post[]; page: number; totalPages: number } = $props();
@@ -35,8 +36,7 @@
 		}
 		if (!target) return;
 		event.preventDefault();
-		const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-		target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+		target.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
 		// Move keyboard focus with the reader so Tab continues from the post they jumped to.
 		target.querySelector<HTMLElement>('.title a, a')?.focus({ preventScroll: true });
 	}

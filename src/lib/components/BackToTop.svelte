@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { scrollBehavior } from '#lib/motion.ts';
+
 	/** Floating "Back to top" button; appears once the reader is well into the page. */
 	let visible = $state(false);
 
@@ -21,8 +23,7 @@
 
 	function toTop(event: MouseEvent) {
 		event.preventDefault();
-		const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-		window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+		window.scrollTo({ top: 0, behavior: scrollBehavior() });
 		// Return keyboard focus to the start of the page.
 		document.querySelector<HTMLElement>('.wordmark')?.focus({ preventScroll: true });
 		history.replaceState(history.state, '', location.pathname + location.search);

@@ -9,6 +9,8 @@
 	 * list rendered by the parent page is the no-JS and screen-reader equivalent.
 	 */
 	import { onMount } from 'svelte';
+	import { postCount } from '#lib/format.ts';
+	import { prefersReducedMotion } from '#lib/motion.ts';
 
 	type Tag = { name: string; slug: string; count: number };
 	type Word = { text: string; slug: string; count: number; size: number; x: number; y: number; rotate: number };
@@ -55,7 +57,7 @@
 			const size = scaleSqrt()
 				.domain([1, Math.max(2, max)])
 				.range([Math.max(13, width / 48), Math.max(34, width / 9)]);
-			const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+			const reduceMotion = prefersReducedMotion();
 
 			const random = seeded(42);
 			const layout = new CloudLayout().size([width, height]).overflow(false).random(random);
@@ -111,13 +113,13 @@
 						(update) => update,
 						(exit) => exit.remove()
 					)
-					.attr('aria-label', (d) => `${d.text}, ${d.count} ${d.count === 1 ? 'post' : 'posts'}`)
+					.attr('aria-label', (d) => `${d.text}, ${postCount(d.count)}`)
 					.attr('class', (d) => (d.count > 1 ? 'word strong' : 'word'))
 					.on('mouseenter focus', (event: MouseEvent | FocusEvent, d) => {
 						const box = (event.currentTarget as SVGAElement).getBoundingClientRect();
 						const host = container!.getBoundingClientRect();
 						tip = {
-							text: `${d.count} ${d.count === 1 ? 'post' : 'posts'}`,
+							text: postCount(d.count),
 							x: box.left + box.width / 2 - host.left,
 							y: box.top - host.top
 						};

@@ -34,6 +34,7 @@ Run `nvm use` (or `source ~/.nvm/nvm.sh && nvm use`) in every shell before npm c
 - Import from `src/lib` through the `#lib` subpath import **with the file extension**: `#lib/content.ts`, `#lib/components/PostList.svelte`. Without the extension, svelte-check fails.
 - Keep site-wide values (title, URLs, giscus IDs) in `src/lib/config.ts` rather than hard-coding them.
 - WordPress export/backup files live in `wp-export/`, which is gitignored. Never commit them.
+- Before implementing a new feature, scan code for unused CSS selectors.
 
 ## Design system
 
