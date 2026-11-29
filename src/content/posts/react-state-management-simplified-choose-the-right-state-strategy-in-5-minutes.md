@@ -8,7 +8,7 @@ tags:
 wpId: 543
 ---
 
-![](/wp-content/uploads/2026/04/react-state-management-1024x559.png)
+![](/images/2026/04/react-state-management-1024x559.png)
 
 ### Introduction
 

@@ -309,7 +309,7 @@ We began this journey with nothing but a local array and a list of Hammer films.
 
 #### What’s Next for You?
 
-The laboratory is yours now. To take this project even further, you might consider:
+Suggestions to try.
 
 1.  **Deployment:** Take your API out of `localhost` and host it on a platform like Railway or Render. Remember to set `JWT_SECRET` there rather than relying on the fallback.
 2.  **Frontend Integration:** Build a React or Next.js dashboard to visualize your "Watched" list, with a login form that stores the token and sends it with each request.

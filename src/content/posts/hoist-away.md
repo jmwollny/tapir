@@ -7,7 +7,7 @@ tags:
 wpId: 51
 ---
 
-![](http://box5197.temp.domains/~tapirmeu/staging/3159/wp-content/uploads/2020/04/hoist.jpg)
+![](/images/2020/04/hoist.jpg)
 
 ## What is hoisting and why should you care?
 

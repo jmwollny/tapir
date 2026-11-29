@@ -48,8 +48,8 @@
 
 	<a class="banner" href="/" tabindex="-1" aria-hidden="true">
 		<img
-			src="/wp-content/uploads/2020/04/cropped-tech-1-scaled-5.jpg"
-			srcset="/wp-content/uploads/2020/04/cropped-tech-1-scaled-5-768x179.jpg 768w, /wp-content/uploads/2020/04/cropped-tech-1-scaled-5.jpg 1200w"
+			src="/images/2020/04/cropped-tech-1-scaled-5.jpg"
+			srcset="/images/2020/04/cropped-tech-1-scaled-5-768x179.jpg 768w, /images/2020/04/cropped-tech-1-scaled-5.jpg 1200w"
 			sizes="(max-width: 72rem) 100vw, 68rem"
 			alt=""
 			width="1200"

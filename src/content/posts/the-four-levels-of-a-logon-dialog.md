@@ -8,7 +8,7 @@ wpId: 225
 
 Today's article is a bit of fun. We are looking at the four levels of styling a simple logon dialog. These UI components are pretty ubiquitous. Here are a few examples of HTML logon dialogs
 
-<figure class="wp-block-gallery has-nested-images columns-default is-cropped"><figure class="wp-block-image size-large"><img src="/wp-content/uploads/2020/05/logon1.png" alt="" class="wp-image-256"></figure><figure class="wp-block-image size-large"><img src="/wp-content/uploads/2020/05/logon2.png" alt="" class="wp-image-257"></figure><figure class="wp-block-image size-large"><img src="/wp-content/uploads/2020/05/logon5.png" alt="" class="wp-image-258"></figure><figure class="wp-block-image size-large"><img src="/wp-content/uploads/2020/05/logon6.png" alt="" class="wp-image-259"></figure><figcaption class="blocks-gallery-caption wp-element-caption">Logon, logon everywhere.</figcaption></figure>
+<figure class="wp-block-gallery has-nested-images columns-default is-cropped"><figure class="wp-block-image size-large"><img src="/images/2020/05/logon1.png" alt="" class="wp-image-256"></figure><figure class="wp-block-image size-large"><img src="/images/2020/05/logon2.png" alt="" class="wp-image-257"></figure><figure class="wp-block-image size-large"><img src="/images/2020/05/logon5.png" alt="" class="wp-image-258"></figure><figure class="wp-block-image size-large"><img src="/images/2020/05/logon6.png" alt="" class="wp-image-259"></figure><figcaption class="blocks-gallery-caption wp-element-caption">Logon, logon everywhere.</figcaption></figure>
 
 ## Level 1 - basic styling
 
@@ -67,7 +67,7 @@ input {
 
 The container div is styled to fit the whole browser and uses the flex layout to easily centre the logon dialog vertically and horizontally. Note the height and width need to be 100% for this to work. The rest of the CSS is concerned with adding padding and margins to space out the elements in the dialog. This is the result.
 
-<figure class="wp-block-image size-large"><img src="/wp-content/uploads/2020/05/level1_logon.png" alt="" class="wp-image-260"><figcaption class="wp-element-caption">Level 1 logon dialog with minimal styling</figcaption></figure>
+<figure class="wp-block-image size-large"><img src="/images/2020/05/level1_logon.png" alt="" class="wp-image-260"><figcaption class="wp-element-caption">Level 1 logon dialog with minimal styling</figcaption></figure>
 
 Yes it is functional but does it look good? Not really. I'd score it a C and that's pushing it. The next thing to do is 'style it up'. Add colours and make it pop. The first thing to do is choose a colour scheme. It's Summer here in the UK at the moment and the sun is out so I'm thinking orange...let's get going onto level 2.
 
@@ -136,11 +136,11 @@ input {
 }
 ```
 
-<figure class="wp-block-image size-large"><img src="/wp-content/uploads/2020/05/level2_logon.png" alt="" class="wp-image-263"><figcaption class="wp-element-caption">Level 2 logon dialog, hello sunshine</figcaption></figure>
+<figure class="wp-block-image size-large"><img src="/images/2020/05/level2_logon.png" alt="" class="wp-image-263"><figcaption class="wp-element-caption">Level 2 logon dialog, hello sunshine</figcaption></figure>
 
 This is much better. We have a bright background with the dialog centred as before. The dialog has been lifted by introducing a shadow effect around it. The clunky inputs have been styled with a single clean line and the text has been given a deep orange colour to complement the background. The vanilla old skool button has been replaced with a solid orange rectangle with white text. This is all good but look what happens when we navigate around the dialog.
 
-![](/wp-content/uploads/2020/05/level2_interaction.gif)
+![](/images/2020/05/level2_interaction.gif)
 
 The default blue focus outlines do not look right with the new dialog theme. Luckily we can do something about that.
 
@@ -148,7 +148,7 @@ The default blue focus outlines do not look right with the new dialog theme. Luc
 
 While the level 2 version of our dialog looked good, but in use the default browser behaviour let it down. So for the next level we are going to provide custom styling to handle the form interactivity. At the same time we are going to add some pleasing animation to really finesse our dialog.
 
-![](/wp-content/uploads/2020/05/level3_interaction.gif)
+![](/images/2020/05/level3_interaction.gif)
 
 The CSS focus, active and hover pseudo selectors have been added along with animated transitions when moving between state. To highlight the button when it has focus I have added a box-shadow to act as a 'focus ring' around the button. The link now adds an underline style when it has focus. Here is the complete CSS.
 
@@ -279,7 +279,7 @@ Here the animation is called `bounce`, the timing function allows you to define 
 
 The `@keyframes` keyword defines to do and when to do it. So in the example above at 10% we are squatting down to jump by making the dialog shorter and fatter. At 30% the dialog jumps by springing up. In doing so it becomes thinner and taller. At halfway we land on the ground before doing a little bounce after landing. This makes more sense seen in slow motion followed by the faster version.
 
-![](/wp-content/uploads/2020/05/level4_animation.gif)
+![](/images/2020/05/level4_animation.gif)
 
 The [transform](https://developer.mozilla.org/en-US/docs/Web/CSS/transform) property allows you to rotate, scale, skew or translate(move) an element. In this case we are using a combination of scale and translate.
 

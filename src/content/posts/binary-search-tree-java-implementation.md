@@ -14,7 +14,7 @@ This data structure is an important one to know. A Binary Search Tree allows you
 
 Each node in the BST holds some data which can be compared. This is important because it is this that enables data to be chunked or grouped based on the notion that one node is greater than the other.
 
-<figure class="wp-block-image aligncenter size-large is-resized"><img src="/wp-content/uploads/2020/05/bst_cropped-876x1024.png" alt="" class="wp-image-228"><figcaption class="wp-element-caption">A simple Binary Search Tree</figcaption></figure>
+<figure class="wp-block-image aligncenter size-large is-resized"><img src="/images/2020/05/bst_cropped-876x1024.png" alt="" class="wp-image-228"><figcaption class="wp-element-caption">A simple Binary Search Tree</figcaption></figure>
 
 Our data set looks like this 5,2,6,9,1,3,4.
 

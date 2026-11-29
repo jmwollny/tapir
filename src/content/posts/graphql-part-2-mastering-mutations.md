@@ -8,7 +8,7 @@ tags:
 wpId: 503
 ---
 
-![](/wp-content/uploads/2026/04/graphql_part2-1024x559.png)
+![](/images/2026/04/graphql_part2-1024x559.png)
 
 In our [last post](https://tapir.me.uk/?p=469), we built a robust way to search through 157 Hammer classics. But what happens when you finally sit down to watch _The Brides of Dracula_? You need a way to update that record.
 
@@ -74,7 +74,7 @@ node index.js
 
 Navigating to [http://localhost:4000/](http://localhost:4000/) will redirect to the GraphQL sandbox. Click the 'Query your server' button and you will be presented with something like this.
 
-![](/wp-content/uploads/2026/04/image-1-1024x450.png)
+![](/images/2026/04/image-1-1024x450.png)
 
 First of all we need to find all unwatched Dracula films returning the id. Quick quiz! Do you remember how to craft the query? Here it is:
 

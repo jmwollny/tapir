@@ -8,7 +8,7 @@ tags:
 wpId: 469
 ---
 
-![](/wp-content/uploads/2026/04/graphql-1024x559.png)
+![](/images/2026/04/graphql-1024x559.png)
 
 For years, **REST (Representational State Transfer)** has been the standard for web services. However, as applications grow in complexity, developers often find themselves juggling dozens of endpoints and dealing with over-fetching data.
 
@@ -151,7 +151,7 @@ query GetAllFilms {
 
 Well done, you have succesfully run your first GraphQL query :-) This is what is returned.
 
-![](/wp-content/uploads/2026/04/image-1024x493.png)
+![](/images/2026/04/image-1024x493.png)
 
 ### Using a filter in our query
 

@@ -6,7 +6,7 @@ tags:
 wpId: 449
 ---
 
-![](/wp-content/uploads/2026/04/agentic_systems-1-1024x559.png)
+![](/images/2026/04/agentic_systems-1-1024x559.png)
 
 In this post I will look at the different types of agentic systems. AI is moving fast and it is easy to become confused with the constantly evolving technologies. Let's start!  
   
@@ -20,7 +20,7 @@ A workflow is a series of steps that follow a predefined, rigid path. Predictabi
 
 ### Prompt Chaining
 
-![](/wp-content/uploads/2026/04/prompt_chaining-1024x559.png)
+![](/images/2026/04/prompt_chaining-1024x559.png)
 
 This is probably one of the most common types of workflow out there. Given an input the LLM(Large Language Model) carries out a task and optionally hands the results to some code which will transform or clean the results before passing to another LLM, then these results can be passed to the next LLM in the chain and so on...
 
@@ -28,31 +28,31 @@ The key is that you are breaking down a complicated single task into smaller, ma
 
 ### Routing
 
-![](/wp-content/uploads/2026/04/router-1024x559.png)
+![](/images/2026/04/router-1024x559.png)
 
 The routing workflow is where an initial router LLM analyzes and categorizes an incoming query and directs it to the most appropriate specialized sub-task.
 
 ### Parallelization
 
-![](/wp-content/uploads/2026/04/parallelization-1024x559.png)
+![](/images/2026/04/parallelization-1024x559.png)
 
 The input is passed to a coordinator (code) that breaks the task into independent pieces. These run simultaneously across multiple LLMs. The last sub-task is not an LLM but some code that will take the results and aggregate them. This is best for speed and processing large volumes of data.
 
 ### Orchestrator/worker
 
-![](/wp-content/uploads/2026/04/orchestrator_worker-1024x559.png)
+![](/images/2026/04/orchestrator_worker-1024x559.png)
 
 Here, an LLM acts as the manager. It dynamically decides which sub-tasks are needed and assigns them to "workers". The Orchestrator then synthesizes the various results into a final response. This is more flexible than standard parallelization because the "manager" adapts to the complexity of the query.
 
 ### Evaluator
 
-![](/wp-content/uploads/2026/04/evaluator-1024x559.png)
+![](/images/2026/04/evaluator-1024x559.png)
 
 In this workflow you have two LLMs in a feedback loop. One is the generator and one in the evaluator. The first LLM takes the initial user prompt and creates a draft. The second one reviews the draft against a set of given criteria and provides detailed feedback. The generator receives the feedback and produces a second version. This continues until the evaluator produces a pass or has hit it's "max loops" limit. Without a "max loops" limit, an Evaluator and Generator can sometimes get stuck in an infinite loop (and burn your API budget!!).
 
 ## Agents
 
-![](/wp-content/uploads/2026/04/agent-1024x559.png)
+![](/images/2026/04/agent-1024x559.png)
 
 Unlike workflows, Agents use a reasoning loop to determine their own path. They are characterized by their ability to use **Tools**—like searching the web or executing code to solve open-ended problems.
 

@@ -5,7 +5,8 @@
  * www.tapir.me.uk to tapir.me.uk, and old WordPress URLs, which were all query
  * strings on the root: /?p=464, /?page_id=12, /?cat=38, /?tag=react,
  * /?feed=rss2. Those are 301-redirected to the new URLs so links and search
- * rankings carry over.
+ * rankings carry over. Images moved from /wp-content/uploads/ to /images/ (same
+ * year/month folders), so old image links are redirected too.
  */
 import redirects from './redirects.json';
 
@@ -52,6 +53,13 @@ export default {
 		if (url.hostname === 'www.tapir.me.uk') {
 			url.hostname = 'tapir.me.uk';
 			url.protocol = 'https:';
+			return Response.redirect(url.toString(), 301);
+		}
+		// Old WordPress image paths: /wp-content/uploads/2020/04/x.jpg -> /images/2020/04/x.jpg
+		const UPLOADS = '/wp-content/uploads/';
+		if (url.pathname.startsWith(UPLOADS)) {
+			url.pathname = '/images/' + url.pathname.slice(UPLOADS.length);
+			url.search = ''; // WordPress/Jetpack resize parameters (?w=1024) mean nothing here
 			return Response.redirect(url.toString(), 301);
 		}
 		if (url.pathname === '/') {

@@ -8,7 +8,7 @@ tags:
 wpId: 511
 ---
 
-![](/wp-content/uploads/2026/04/graphql_part3-1024x559.png)
+![](/images/2026/04/graphql_part3-1024x559.png)
 
 In our post, we mastered **Mutations**. We can now query, add, update, and delete films from our Hammer collection. However, every time we restart our Apollo server, our changes vanish into the ether. Our "Watched" list resets, and that film we deleted? It's back from the dead—and not in a cool, technicolor, cinematic way.
 

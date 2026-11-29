@@ -9,19 +9,19 @@ tags:
 wpId: 184
 ---
 
-![](/wp-content/uploads/2020/05/pi_2-512x1024.jpg)
+![](/images/2020/05/pi_2-512x1024.jpg)
 
 I inherited a Raspberry PI from a work colleague. It was complete with the Astro PI Hat(now known as the Sense Hat). This marvellous add-on gives a variety of environmental sensors such as temperature, humidity and air pressure.
 
 For a while it sat there on the shelf dusty and forelorn. While doing some work in my shed I wondered whether I could use my PI to gather information and display it on the matrix display. I found a marvellous article on [how to create a weather station](https://makezine.com/projects/raspberry-pi-weather-station-mount/) by John M. Wargo. It is well worth a read. In the article, data is collected at regular intervals from the PI sensors and then uploaded to an external site hosted by [weather underground](https://www.wunderground.com/). In no time I had a working weather station. I tweaked the script to show a line graph but it was a little janky because of the low resolution of the display.
 
-<figure class="wp-block-video aligncenter"><video controls="" src="/wp-content/uploads/2020/05/pi.mp4" playsinline=""></video><figcaption class="wp-element-caption">Here is the PI in all its glory showing realtime temperature readings in graph form</figcaption></figure>
+<figure class="wp-block-video aligncenter"><video controls="" src="/images/2020/05/pi.mp4" playsinline=""></video><figcaption class="wp-element-caption">Here is the PI in all its glory showing realtime temperature readings in graph form</figcaption></figure>
 
 In this post we are going to do something similar. We are going to collect data but upload it on our own server running a REST API. Then we are going to display this information on a lovely D3 chart. Wait! What? Yes, that is a lot to take in but fear not, this is going to be a 3 part post. The first part? Getting the data from the PI.
 
 Let's assume we have a fresh PI complete with an Astro Hat. Log in to your PI using [puTTY](https://www.putty.org/) or another application. I connect my PI direct to my laptop using an Ethernet cable but a wireless connection will work as well.
 
-![](/wp-content/uploads/2020/05/pi_1.png)
+![](/images/2020/05/pi_1.png)
 
 Now in your home directory(in my case `/home/pi)` create a new directory called collector
 

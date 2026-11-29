@@ -6,8 +6,9 @@
  *
  *  - Posts  -> src/content/posts/<slug>.md (unpublished drafts -> drafts/<slug>.md, gitignored)
  *  - Pages  -> src/content/pages/<slug>.md
- *  - Images -> static/wp-content/uploads/... (same paths as WordPress, so old image links keep working)
- *              copied from --uploads, or fetched from the live site with --download
+ *  - Images -> static/images/<year>/<month>/... (WordPress's /wp-content/uploads/ paths, renamed;
+ *              worker/index.ts redirects the old paths), copied from --uploads, or fetched from the
+ *              live site with --download. Only images that posts and pages use are copied.
  *  - Redirect map for old ?p= / ?page_id= / ?cat= URLs -> worker/redirects.json
  */
 import fs from 'node:fs';
@@ -66,7 +67,7 @@ const topicFor = (name) => {
 	return key in TOPICS ? TOPICS[key] : name;
 };
 
-const RESERVED = new Set(['blog', 'tags', 'search', 'rss.xml', 'sitemap.xml', 'wp-content', 'pagefind']);
+const RESERVED = new Set(['blog', 'tags', 'search', 'rss.xml', 'sitemap.xml', 'images', 'wp-content', 'pagefind']);
 
 // ---------- args ----------
 const args = process.argv.slice(2);
@@ -140,13 +141,16 @@ function autop(html) {
 	return blocks.join('\n\n').replace(/\u0000(\d+)\u0000/g, (_, i) => preserved[Number(i)]);
 }
 
-/** Point every image/link on this site at a root-relative path, dropping Jetpack's i0.wp.com CDN. */
+/** /wp-content/uploads/2020/04/x.jpg -> /images/2020/04/x.jpg */
+const sitePath = (p) => p.replace(/^\/wp-content\/uploads\//, '/images/');
+
+/** Point every image/link on this site at a root-relative /images/ path, dropping Jetpack's i0.wp.com CDN. */
 function localiseUrls(html, found) {
 	return html.replace(
 		/https?:\/\/(?:i[0-3]\.wp\.com\/)?(?:www\.)?tapir\.me\.uk(\/wp-content\/uploads\/[^"'\s?)]+)(\?[^"'\s)]*)?/g,
 		(_, p) => {
 			found.add(decodeURI(p));
-			return p;
+			return sitePath(p);
 		}
 	);
 }
@@ -307,7 +311,7 @@ for (const item of items) {
 	usedSlugs[type].add(slug);
 
 	// Only published content's images are copied into static/ (the repo is public). A draft's
-	// images keep their /wp-content/uploads/ paths; copy them over when the draft is published.
+	// images point at /images/ but aren't copied; copy them over when the draft is published.
 	const body = toMarkdown(text(item['content:encoded']), status === 'publish' ? foundImages : new Set());
 	const excerptHtml = text(item['excerpt:encoded']).trim();
 
@@ -368,18 +372,11 @@ for (const kind of ['tag', 'cat'])
 fs.writeFileSync(path.join(root, 'worker/redirects.json'), JSON.stringify(redirects, null, '\t') + '\n');
 
 // ---------- images ----------
-// Posts reference resized copies (photo-1024x559.png). Also keep each full-size original,
-// since old links from search engines or social shares may point straight at it.
-for (const rel of [...foundImages]) {
-	const original = rel.replace(/-\d+x\d+(\.\w+)$/, '$1');
-	if (original !== rel && uploadsDir && fs.existsSync(path.join(uploadsDir, original.replace(/^\/wp-content\/uploads\//, ''))))
-		foundImages.add(original);
-}
 let copied = 0;
 let downloaded = 0;
 const missing = [];
 for (const rel of foundImages) {
-	const dest = path.join(staticDir, rel);
+	const dest = path.join(staticDir, sitePath(rel));
 	if (fs.existsSync(dest)) continue;
 	fs.mkdirSync(path.dirname(dest), { recursive: true });
 	const local = uploadsDir && path.join(uploadsDir, rel.replace(/^\/wp-content\/uploads\//, ''));

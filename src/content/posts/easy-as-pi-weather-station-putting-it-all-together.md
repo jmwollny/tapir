@@ -84,11 +84,11 @@ With these changes in place we can run our collector and Node.js server to see t
 
 In the terminal for the Python collector start the data harvest using the command `python collector.py`. On your PI you should see regular temperature updates on the matrix display.
 
-<figure class="wp-block-image aligncenter size-medium is-style-default"><img src="/wp-content/uploads/2020/11/pi-weather-station-scaled-e1606583299343-248x300.jpg" alt="Raspberry PI Weather Station" class="wp-image-350"><figcaption class="wp-element-caption">Weather station running in the Raspberry PI</figcaption></figure>
+<figure class="wp-block-image aligncenter size-medium is-style-default"><img src="/images/2020/11/pi-weather-station-scaled-e1606583299343-248x300.jpg" alt="Raspberry PI Weather Station" class="wp-image-350"><figcaption class="wp-element-caption">Weather station running in the Raspberry PI</figcaption></figure>
 
 In the second terminal ensure you are in the `collector/server` directory and start the Node.js server using the command `node index.js`. If all is well you will see the message `Listening on port 3000`.
 
-<figure class="wp-block-image size-large"><img src="/wp-content/uploads/2020/11/image-1024x425.png" alt="Terminal sessions running the collector and  Node.js server" class="wp-image-333"><figcaption class="wp-element-caption">Terminals sessions showing the collector and Node.js server running on the PI</figcaption></figure>
+<figure class="wp-block-image size-large"><img src="/images/2020/11/image-1024x425.png" alt="Terminal sessions running the collector and  Node.js server" class="wp-image-333"><figcaption class="wp-element-caption">Terminals sessions showing the collector and Node.js server running on the PI</figcaption></figure>
 
 After a while you will see entries printed in the server console indicating that the weather data has collected from the PI and sent it to our server.
 
@@ -98,6 +98,6 @@ Now comes the exciting bit. We can try out our new endpoints. Open a new browser
 
 [http://raspberrypi:3000/api/environment/meta](http://raspberrypi:3000/api/environment/meta)
 
-<figure class="wp-block-image size-large is-style-default"><img src="/wp-content/uploads/2020/11/image-1-1024x657.png" alt="" class="wp-image-336"><figcaption class="wp-element-caption">The new endpoints shown using the RESTED Chrome extension</figcaption></figure>
+<figure class="wp-block-image size-large is-style-default"><img src="/images/2020/11/image-1-1024x657.png" alt="" class="wp-image-336"><figcaption class="wp-element-caption">The new endpoints shown using the RESTED Chrome extension</figcaption></figure>
 
 Well there we have it. A simple way of using your PI to collect weather data. I hope this has been useful and inspired you to create your own projects using the PI!!

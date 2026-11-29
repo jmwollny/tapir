@@ -7,7 +7,7 @@ tags:
 wpId: 129
 ---
 
-![](/wp-content/uploads/2020/05/chrome_extension_header.png)
+![](/images/2020/05/chrome_extension_header.png)
 
 Have you ever wondered how to create a Chrome extension? What magic happens under the hood? Well look no further. I am going to walk you through a simple Chrome extension which hopefully will give you enough information to get you started writing your own. The code can be found [here](https://github.com/jmwollny/lab/tree/main/json-chrome-extension).
 
@@ -15,7 +15,7 @@ Have you ever wondered how to create a Chrome extension? What magic happens unde
 
 I have written a node.js server which uses a REST API to give me the top 40 music charts for the UK. This serves up JSON as shown below. I want to know where Stormzy placed in 2019. Scanning down the page it takes me a little while to find that Stormzy was the number 7 top seller for 2019. Impressive.
 
-![](/wp-content/uploads/2020/05/chrome_ext_1.png)
+![](/images/2020/05/chrome_ext_1.png)
 
 It was a little difficult to find what I was looking for. What I would really like to do is pretty print the JSON directly in the browser. Let's start working on our extension.
 
@@ -128,22 +128,22 @@ If we happen to have a pukka JSON object then we pass it to the pretty print fun
 
 To install the plugin open the extensions tab by clicking the 'burger' menu in Chrome, which can be found in the top-right of the window just below the Close icon. Select More tools->Extensions. Another way is to open a new tab and type [chrome://extensions/](//extensions/).
 
-![](/wp-content/uploads/2020/05/chrome_ext_3-1024x360.png)
+![](/images/2020/05/chrome_ext_3-1024x360.png)
 
 Once the extensions tab is open click the 'Load unpacked' button and locate the directory where you saved you extension files. If all is well the page will refresh and you will see your extension listed.
 
 The icon specified in the manifest will be displayed on the toolbar. Right-click the icon to remove the extension or hide it from the toolbar
 
-![](/wp-content/uploads/2020/05/chrome_ext_4.png)
+![](/images/2020/05/chrome_ext_4.png)
 
 ## [](https://github.com/jmwollny/json#running-the-extension)Running the extension
 
 To run the extension simply navigate to a URL that returns JSON and you should see the page nicely formatted. I think you'll agree this looks much better than before. Now where is that Stormzy listing...
 
-![](/wp-content/uploads/2020/05/chrome_ext_2-1.png)
+![](/images/2020/05/chrome_ext_2-1.png)
 
 ## [](https://github.com/jmwollny/json#debugging)Debugging
 
 Debugging is exactly the same as normal Javascript debugging in Chrome. Navigate to a tab that is running the extension and press F12. Notice that a new tab is provided for exploring any content scripts that have been injected into the browser page.
 
-![](/wp-content/uploads/2020/05/chrome_ext_5.png)
+![](/images/2020/05/chrome_ext_5.png)

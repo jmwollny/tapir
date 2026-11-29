@@ -7,7 +7,7 @@ tags:
 wpId: 464
 ---
 
-![](/wp-content/uploads/2026/04/solid-1024x559.png)
+![](/images/2026/04/solid-1024x559.png)
 
 If there is one thing I have learnt during my career in the IT industry, it's that the industry is a fickle beast. Trends and fashions come and go. Languages fall by the wayside(hey COBOL74!). How often have you read an article declaring a new framework a "game changer", only to realise that after using it in anger it does a fraction of what a venerable equivalent does in it's sleep?
 
